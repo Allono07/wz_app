@@ -3,6 +3,7 @@ import React from 'react';
 import SplashScreen from './src/containers/SplashScreen';
 
 import IntroScreen from './src/containers/Intro';
+import OnboardingScreen from './src/containers/Onboarding';
 
 //AuthFlow
 import Initial from './src/containers/AuthFlow/initialScreen';
@@ -98,6 +99,12 @@ function AppNavigator() {
         name="SplashScreen"
         options={{ headerShown: false }}
         component={SplashScreen}
+      />
+      {/* Onboarding */}
+      <Stack.Screen
+        name="OnboardingScreen"
+        options={{ headerShown: false, gestureEnabled: false }}
+        component={OnboardingScreen}
       />
       {/* AuthFlow */}
       <Stack.Screen
