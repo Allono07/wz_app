@@ -3,6 +3,12 @@ import { TAB_CAT, TAB_DOG, BG_DOG_CAT, HEART, PAW_GREEN } from '../../assets/ima
 /**
  * Onboarding screen configuration
  * Following Single Responsibility Principle - this file only handles onboarding data
+ * 
+ * FEATURE FLAG CONTROL:
+ * To switch between old IntroScreen and new OnboardingScreen:
+ * - Edit src/constants/featureFlags.js
+ * - Set USE_NEW_ONBOARDING to true for these new screens
+ * - Set USE_NEW_ONBOARDING to false for old IntroScreen
  */
 export const ONBOARDING_SCREENS = [
     {
@@ -12,11 +18,17 @@ export const ONBOARDING_SCREENS = [
         images: [
             {
                 source: TAB_CAT,
-                style: { top: 0, left: 20 }
+                style: {
+                    top: 10,
+                    left: 50
+                }
             },
             {
                 source: TAB_DOG,
-                style: { top: 80, right: 20 }
+                style: {
+                    top: 140,
+                    right: 30
+                }
             }
         ]
     },

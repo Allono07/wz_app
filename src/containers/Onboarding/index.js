@@ -1,7 +1,6 @@
 import React from 'react';
 import { BackHandler } from 'react-native';
 import OnboardingComponent from '../../components/Onboarding';
-import OnboardingService from '../../utils/onboardingService';
 import {
     ONBOARDING_SCREENS,
     TOTAL_ONBOARDING_STEPS
@@ -11,6 +10,10 @@ import {
  * Onboarding Container
  * Following Container/Presenter pattern and Single Responsibility Principle
  * Handles business logic and state management for onboarding flow
+ * 
+ * FEATURE FLAG:
+ * This screen is shown when USE_NEW_ONBOARDING is true in src/constants/featureFlags.js
+ * When false, the old IntroScreen is shown instead
  */
 class OnboardingScreen extends React.Component {
     constructor(props) {
@@ -44,18 +47,11 @@ class OnboardingScreen extends React.Component {
     };
 
     /**
-     * Mark onboarding as complete and navigate to next screen
-     * Following Interface Segregation Principle - clean separation of concerns
+     * Navigate to the appropriate next screen
+     * No need to save completion status since this is part of the registration flow
      */
-    completeOnboarding = async () => {
-        try {
-            await OnboardingService.setOnboardingCompleted();
-            this.navigateToNext();
-        } catch (error) {
-            console.error('Error saving onboarding status:', error);
-            // Still navigate even if storage fails
-            this.navigateToNext();
-        }
+    completeOnboarding = () => {
+        this.navigateToNext();
     };
 
     /**
@@ -63,8 +59,9 @@ class OnboardingScreen extends React.Component {
      * Following Dependency Inversion Principle - depends on navigation abstraction
      */
     navigateToNext = () => {
-        // Navigate to Initial screen after onboarding
-        this.props.navigation.replace('Initial');
+        // Navigate to GetName (registration flow) after onboarding
+        // This mirrors the old IntroScreen behavior
+        this.props.navigation.navigate('GetName');
     };
 
     /**

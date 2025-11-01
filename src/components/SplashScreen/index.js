@@ -5,7 +5,6 @@ import { connect } from 'react-redux';
 import { getBaseUrl } from '../../actions/gitActions';
 import { getBaseConfig } from '../../actions/splashAction';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import OnboardingService from '../../utils/onboardingService';
 import colours from '../../constants/colours';
 import { LOGO_TEXT_TEAL } from '../../assets/images';
 import { goToHome } from '../../Navigation';
@@ -81,19 +80,13 @@ class SplashScreenComponent extends React.Component {
   onNavigate = async () => {
     console.log('Starting navigation...');
     let userId = await AsyncStorage.getItem('userId');
-    let hasSeenOnboarding = await OnboardingService.hasCompletedOnboarding();
     console.log('UserId from storage:', userId);
-    console.log('HasSeenOnboarding from storage:', hasSeenOnboarding);
 
     if (userId) {
       console.log('Navigating to Home');
       goToHome();
-    } else if (!hasSeenOnboarding) {
-      console.log('Navigating to Onboarding screen');
-      this.props.navigation.dispatch(StackActions.replace('OnboardingScreen'));
     } else {
       console.log('Navigating to Initial screen');
-      // this.props.navigation.dispatch(StackActions.replace('NearlyThere'));
       this.props.navigation.dispatch(StackActions.replace('Initial'));
     }
   };

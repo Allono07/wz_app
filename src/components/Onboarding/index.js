@@ -72,27 +72,30 @@ class OnboardingComponent extends React.Component {
                     <Text style={styles.subtitle}>{subtitle}</Text>
                 </View>
 
-                {/* Dots Indicator */}
-                <View style={styles.dotsContainer}>
-                    {Array.from({ length: totalSteps }).map((_, index) => (
-                        <View
-                            key={index}
-                            style={[
-                                styles.dot,
-                                index + 1 === currentStep ? styles.dotActive : styles.dotInactive
-                            ]}
-                        />
-                    ))}
-                </View>
+                {/* Bottom Row: Dots (left) and Next Button (right) */}
+                <View style={styles.bottomRow}>
+                    {/* Dots Indicator */}
+                    <View style={styles.dotsContainer}>
+                        {Array.from({ length: totalSteps }).map((_, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.dot,
+                                    index + 1 === currentStep ? styles.dotActive : styles.dotInactive
+                                ]}
+                            />
+                        ))}
+                    </View>
 
-                {/* Next Button */}
-                <TouchableOpacity
-                    style={styles.nextButton}
-                    onPress={this.handleNext}
-                    activeOpacity={0.8}
-                >
-                    <Text style={styles.arrow}>→</Text>
-                </TouchableOpacity>
+                    {/* Next Button */}
+                    <TouchableOpacity
+                        style={styles.nextButton}
+                        onPress={this.handleNext}
+                        activeOpacity={0.8}
+                    >
+                        <Text style={styles.arrow}>→</Text>
+                    </TouchableOpacity>
+                </View>
             </View>
         );
     }
@@ -104,64 +107,79 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: colours.white,
-        paddingHorizontal: 24,
         paddingTop: Platform.OS === 'ios' ? 50 : 30,
-        alignItems: 'center',
     },
     skipButton: {
-        alignSelf: 'flex-end',
+        position: 'absolute',
+        right: 16,
+        top: Platform.OS === 'ios' ? 50 : 31,
         paddingVertical: 8,
         paddingHorizontal: 12,
+        zIndex: 10,
     },
     skipText: {
-        fontSize: 16,
-        color: colours.black || '#000',
         fontFamily: fonts.PoppinsRegular,
+        fontWeight: '550',
+        fontSize: 19.95,
+        lineHeight: 24,
+        letterSpacing: -0.22,
+        color: '#000000',
     },
     imageContainer: {
         width: '100%',
-        height: 300,
+        height: 380,
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        marginTop: 20,
+        marginTop: 60,
     },
     imageBox: {
-        borderWidth: 2,
-        borderColor: colours.teal || '#9FC5C1',
-        borderRadius: 16,
-        overflow: 'hidden',
+        borderWidth: 4,
+        borderColor: colours.tabTeal || '#76A7A7',
+        borderRadius: 24,
+        overflow: 'visible',
         position: 'absolute',
+        width: 180,
+        height: 180,
     },
     image: {
-        width: 160,
-        height: 160,
-        borderRadius: 12,
+        width: '100%',
+        height: '100%',
+        borderRadius: 20,
     },
     textContainer: {
-        marginTop: 80,
-        alignItems: 'center',
-        paddingHorizontal: 16,
+        marginTop: 40,
+        paddingHorizontal: 24,
+        alignItems: 'flex-start',
     },
     title: {
         fontSize: 22,
         fontWeight: '700',
         color: colours.black || '#000',
-        textAlign: 'center',
+        textAlign: 'left',
         fontFamily: fonts.PoppinsSemiBold,
     },
     subtitle: {
         marginTop: 12,
         fontSize: 14,
         color: '#555',
-        textAlign: 'center',
+        textAlign: 'left',
         lineHeight: 20,
         fontFamily: fonts.PoppinsRegular,
     },
+    bottomRow: {
+        position: 'absolute',
+        bottom: 40,
+        left: 0,
+        right: 0,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 24,
+    },
     dotsContainer: {
         flexDirection: 'row',
-        justifyContent: 'center',
-        marginTop: 40,
+        alignItems: 'center',
         gap: 8,
     },
     dot: {
@@ -177,22 +195,21 @@ const styles = StyleSheet.create({
         backgroundColor: '#ccc',
     },
     nextButton: {
-        backgroundColor: colours.teal || '#9FC5C1',
-        width: 60,
-        height: 60,
-        borderRadius: 30,
+        backgroundColor: colours.tabTeal || '#76A7A7',
+        width: 62.46,
+        height: 62.46,
+        borderRadius: 111.724,
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 30,
         shadowColor: '#000',
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 4,
+        shadowOpacity: 0.12,
+        shadowRadius: 31.92,
+        shadowOffset: { width: 0, height: 5.32 },
+        elevation: 8,
     },
     arrow: {
         color: colours.white,
-        fontSize: 24,
+        fontSize: 32,
         fontFamily: fonts.PoppinsSemiBold,
     },
 });

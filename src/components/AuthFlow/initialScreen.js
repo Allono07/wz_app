@@ -10,6 +10,7 @@ import { LOGO_TEXT_WHITE } from '../../assets/images';
 import RoundedBtn from '../common/roundedBtn';
 import colours from '../../constants/colours';
 import { getConfigValue } from '../../constants/appFns';
+import { USE_NEW_ONBOARDING } from '../../constants/featureFlags';
 
 class InitialComponent extends React.Component {
   constructor(props) {
@@ -47,7 +48,14 @@ class InitialComponent extends React.Component {
   }
 
   onPressGetStarted = () => {
-    this.props.navigation.navigate('IntroScreen');
+    // Feature flag to switch between old and new onboarding
+    if (USE_NEW_ONBOARDING) {
+      console.log('Navigating to new OnboardingScreen');
+      this.props.navigation.navigate('OnboardingScreen');
+    } else {
+      console.log('Navigating to old IntroScreen');
+      this.props.navigation.navigate('IntroScreen');
+    }
     // this.props.navigation.navigate('NearlyThere');
   };
 
