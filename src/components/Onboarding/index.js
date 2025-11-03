@@ -33,7 +33,9 @@ class OnboardingComponent extends React.Component {
             totalSteps = 3,
             title,
             subtitle,
-            images
+            images,
+            layoutType,
+            petCards
         } = this.props;
 
         return (
@@ -47,24 +49,45 @@ class OnboardingComponent extends React.Component {
                     <Text style={styles.skipText}>Skip</Text>
                 </TouchableOpacity>
 
-                {/* Pet Images */}
-                <View style={styles.imageContainer}>
-                    {images && images.map((img, index) => (
-                        <View
-                            key={index}
-                            style={[
-                                styles.imageBox,
-                                img.style
-                            ]}
-                        >
-                            <Image
-                                source={img.source}
-                                style={styles.image}
-                                resizeMode="cover"
-                            />
+                {/* Conditional Rendering: Card Stack Layout vs Regular Images */}
+                {layoutType === 'cardStack' ? (
+                    // Screen 2: Large frame with pet cards
+                    <View style={styles.cardStackContainer}>
+                        <View style={styles.largeFrame}>
+                            {petCards && petCards.map((card, index) => (
+                                <View
+                                    key={index}
+                                    style={[styles.petCard, card.position]}
+                                >
+                                    <Image
+                                        source={card.image}
+                                        style={styles.petCardImage}
+                                        resizeMode="cover"
+                                    />
+                                </View>
+                            ))}
                         </View>
-                    ))}
-                </View>
+                    </View>
+                ) : (
+                    // Screen 1 & 3: Regular image boxes
+                    <View style={styles.imageContainer}>
+                        {images && images.map((img, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.imageBox,
+                                    img.style
+                                ]}
+                            >
+                                <Image
+                                    source={img.source}
+                                    style={styles.image}
+                                    resizeMode="cover"
+                                />
+                            </View>
+                        ))}
+                    </View>
+                )}
 
                 {/* Title & Description */}
                 <View style={styles.textContainer}>
@@ -121,7 +144,7 @@ const styles = StyleSheet.create({
         fontFamily: fonts.PoppinsRegular,
         fontWeight: '550',
         fontSize: 19.95,
-        lineHeight: 24,
+        lineHeight: 21,
         letterSpacing: -0.22,
         color: '#000000',
     },
@@ -148,7 +171,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
     },
     textContainer: {
-        marginTop: 40,
+        marginTop: 70,
         paddingHorizontal: 24,
         alignItems: 'flex-start',
     },
@@ -211,5 +234,44 @@ const styles = StyleSheet.create({
         color: colours.white,
         fontSize: 32,
         fontFamily: fonts.PoppinsSemiBold,
+    },
+    // Card Stack Layout Styles (Screen 2)
+    cardStackContainer: {
+        width: '100%',
+        height: 400,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 60,
+    },
+    largeFrame: {
+        width: 344,
+        height: 465,
+        borderWidth: 4,
+        borderColor: colours.tabTeal || '#76A7A7',
+        borderRadius: 24,
+        position: 'relative',
+        overflow: 'hidden',
+    },
+    petCard: {
+        backgroundColor: colours.white,
+        width: 184.82,
+        height: 223.98,
+        borderRadius: 8,
+        position: 'absolute',
+        shadowColor: 'rgba(25, 33, 74, 0.1)',
+        shadowOpacity: 1,
+        shadowRadius: 22.6,
+        shadowOffset: { width: 0, height: 3.23 },
+        elevation: 5,
+        paddingBottom: 8,
+        overflow: 'hidden',
+    },
+    petCardImage: {
+        width: 184.82,
+        height: 164.28,
+        borderTopLeftRadius: 6.46,
+        borderTopRightRadius: 6.46,
+        borderBottomLeftRadius: 24.21,
+        borderBottomRightRadius: 6.46,
     },
 });
