@@ -111,6 +111,22 @@ export const ONBOARDING_SCREENS = [
                 position: { top: 260, left: 10 },
             },
         ]
+    },
+    {
+        id: 4,
+        title: 'Community & Support Network',
+        subtitle: 'Join a thriving community of pet lovers. Connect with other adopters, share experiences, and get support.',
+        layoutType: 'overlappingFrames', // Special layout for screen 4
+        frames: [
+            {
+                image: TAB_CAT,
+                position: { top: 10, right: 20, zIndex: 2 } // Top-right frame (in front)
+            },
+            {
+                image: TAB_DOG,
+                position: { top: 100, left: 20, scaleX: -1, zIndex: 1 } // Bottom-left frame (behind)
+            }
+        ]
     }
 ];
 

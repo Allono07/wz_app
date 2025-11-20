@@ -101,6 +101,7 @@ class OnboardingScreen extends React.Component {
                 images={currentScreenData.images}
                 layoutType={currentScreenData.layoutType}
                 petCards={currentScreenData.petCards}
+                frames={currentScreenData.frames}
                 onSkip={this.handleSkip}
                 onNext={this.handleNext}
             />

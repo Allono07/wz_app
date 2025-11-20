@@ -30,12 +30,13 @@ class OnboardingComponent extends React.Component {
     render() {
         const {
             currentStep = 1,
-            totalSteps = 3,
+            totalSteps = 4,
             title,
             subtitle,
             images,
             layoutType,
-            petCards
+            petCards,
+            frames
         } = this.props;
 
         return (
@@ -49,9 +50,9 @@ class OnboardingComponent extends React.Component {
                     <Text style={styles.skipText}>Skip</Text>
                 </TouchableOpacity>
 
-                {/* Conditional Rendering: Card Stack Layout vs Regular Images */}
+                {/* Conditional Rendering: Different layouts based on screen type */}
                 {layoutType === 'cardStack' ? (
-                    // Screen 2: Large frame with pet cards
+                    // Screen 2 & 3: Large frame with pet cards
                     <View style={styles.cardStackContainer}>
                         <View style={styles.largeFrame}>
                             {petCards && petCards.map((card, index) => (
@@ -68,8 +69,29 @@ class OnboardingComponent extends React.Component {
                             ))}
                         </View>
                     </View>
+                ) : layoutType === 'overlappingFrames' ? (
+                    // Screen 4: Overlapping frames layout
+                    <View style={[styles.imageContainer, { backgroundColor: colours.white }]}>
+                        {frames && frames.map((frame, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.overlappingFrame,
+                                    frame.position,
+                                    frame.scaleX === -1 && { transform: [{ scaleX: -1 }] },
+                                    { zIndex: frame.position.zIndex || index }
+                                ]}
+                            >
+                                <Image
+                                    source={frame.image}
+                                    style={styles.frameImage}
+                                    resizeMode="cover"
+                                />
+                            </View>
+                        ))}
+                    </View>
                 ) : (
-                    // Screen 1 & 3: Regular image boxes
+                    // Screen 1: Regular image boxes
                     <View style={styles.imageContainer}>
                         {images && images.map((img, index) => (
                             <View
@@ -273,5 +295,28 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 6.46,
         borderBottomLeftRadius: 24.21,
         borderBottomRightRadius: 6.46,
+    },
+    // Overlapping Frames Layout Styles (Screen 4)
+    overlappingFrame: {
+        width: 209,
+        height: 316,
+        borderWidth: 4,
+        borderColor: colours.tabTeal || '#76A7A7',
+        borderRadius: 16,
+        position: 'absolute',
+        overflow: 'hidden',
+        backgroundColor: colours.white || '#FFF',
+        shadowColor: '#000',
+        shadowOpacity: 0.1,
+        shadowRadius: 53,
+        shadowOffset: { width: -11, height: 13 },
+        elevation: 8,
+        opacity: 1,
+    },
+    frameImage: {
+        width: '100%',
+        height: '100%',
+        borderRadius: 12,
+        opacity: 1,
     },
 });
