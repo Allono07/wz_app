@@ -316,6 +316,9 @@ class ProfileComponent extends React.Component {
       </View>
     );
   }
+  renderPreference(){
+    
+  }
 
   renderEmail() {
     const { email, userObj } = this.state;
@@ -458,6 +461,7 @@ class ProfileComponent extends React.Component {
             {/* {this.renderImage()} */}
             <View style={style.fields}>
               {this.renderName()}
+              {this.renderPreference()}
               {this.renderEmail()}
               {this.renderPassword()}
               {this.renderSupport()}

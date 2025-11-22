@@ -53,6 +53,36 @@ export const registerUser = (userName, email, password) => {
     });
     let baseUrl = await AsyncStorage.getItem('baseUrl');
     let url = `${baseUrl}/register`;
+    
+    // Enhanced logging for registration
+    console.log('=== ACCOUNT REGISTRATION REQUEST ===');
+    console.log('Timestamp:', new Date().toISOString());
+    console.log('Base URL:', baseUrl);
+    console.log('Register URL:', url);
+    console.log('Request Headers:', {
+      'Content-Type': 'application/json',
+    });
+    console.log('Request Body:', req);
+    console.log('Parsed Request:', {
+      email: email,
+      password: password,
+      userName: userName,
+    });
+    console.log('=====================================');
+    
+    // Also use Logger utility if available
+    try {
+      Logger.log('REGISTRATION_REQUEST', {
+        url: url,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: req,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (logError) {
+      console.log('Logger not available:', logError);
+    }
+    
     try {
       const response = await fetch(url, {
         method: 'POST',
@@ -61,19 +91,38 @@ export const registerUser = (userName, email, password) => {
         },
         body: req,
       });
+      
+      // Log response details
+      console.log('=== ACCOUNT REGISTRATION RESPONSE ===');
+      console.log('Response Status:', response.status);
+      console.log('Response Headers:', {
+        'Content-Type': response.headers.get('Content-Type'),
+        'Content-Length': response.headers.get('Content-Length'),
+      });
+      
       let aResponse = await response.json();
+      console.log('Response Body:', aResponse);
+      console.log('=====================================');
+      
       if (response.status === 200) {
+        console.log('✓ Registration successful');
         dispatch({
           type: REGISTER_USER_SUCCESS,
           payload: aResponse,
         });
       } else {
+        console.log('✗ Registration failed with status:', response.status);
         dispatch({
           type: REGISTER_USER_FAIL,
           payload: aResponse.message,
         });
       }
     } catch (error) {
+      console.log('=== ACCOUNT REGISTRATION ERROR ===');
+      console.log('Error:', error);
+      console.log('Error Message:', error.message);
+      console.log('Error Stack:', error.stack);
+      console.log('==================================');
       dispatch({
         type: REGISTER_USER_FAIL,
         payload: error,
