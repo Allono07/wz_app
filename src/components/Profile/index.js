@@ -219,7 +219,7 @@ class ProfileComponent extends React.Component {
     Alert.alert('Logout', 'Are you sure you want to logout?', [
       {
         text: 'Cancel',
-        onPress: () => {},
+        onPress: () => { },
         style: 'cancel',
       },
       {
@@ -238,7 +238,7 @@ class ProfileComponent extends React.Component {
       [
         {
           text: 'Cancel',
-          onPress: () => {},
+          onPress: () => { },
           style: 'cancel',
         },
         {
@@ -316,8 +316,23 @@ class ProfileComponent extends React.Component {
       </View>
     );
   }
-  renderPreference(){
-    
+  renderPreference() {
+    const { userObj } = this.state;
+    const preference = userObj?.preference || 'Not set'; // Get preference from userObj, default to 'Not set'
+
+    return (
+      <View>
+        <View style={style.rowView}>
+          <Text style={style.label}>Preference</Text>
+          <TouchableOpacity
+            onPress={() => this.props.navigation.navigate('PreferenceSelection')}
+          >
+            <Image source={PENCIL} style={style.editImg} />
+          </TouchableOpacity>
+        </View>
+        <Text style={style.value}>{preference}</Text>
+      </View>
+    );
   }
 
   renderEmail() {

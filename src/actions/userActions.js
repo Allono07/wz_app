@@ -53,7 +53,7 @@ export const registerUser = (userName, email, password) => {
     });
     let baseUrl = await AsyncStorage.getItem('baseUrl');
     let url = `${baseUrl}/register`;
-    
+
     // Enhanced logging for registration
     console.log('=== ACCOUNT REGISTRATION REQUEST ===');
     console.log('Timestamp:', new Date().toISOString());
@@ -69,7 +69,7 @@ export const registerUser = (userName, email, password) => {
       userName: userName,
     });
     console.log('=====================================');
-    
+
     // Also use Logger utility if available
     try {
       Logger.log('REGISTRATION_REQUEST', {
@@ -82,7 +82,7 @@ export const registerUser = (userName, email, password) => {
     } catch (logError) {
       console.log('Logger not available:', logError);
     }
-    
+
     try {
       const response = await fetch(url, {
         method: 'POST',
@@ -91,7 +91,7 @@ export const registerUser = (userName, email, password) => {
         },
         body: req,
       });
-      
+
       // Log response details
       console.log('=== ACCOUNT REGISTRATION RESPONSE ===');
       console.log('Response Status:', response.status);
@@ -99,11 +99,11 @@ export const registerUser = (userName, email, password) => {
         'Content-Type': response.headers.get('Content-Type'),
         'Content-Length': response.headers.get('Content-Length'),
       });
-      
+
       let aResponse = await response.json();
       console.log('Response Body:', aResponse);
       console.log('=====================================');
-      
+
       if (response.status === 200) {
         console.log('✓ Registration successful');
         dispatch({
