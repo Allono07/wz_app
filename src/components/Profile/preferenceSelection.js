@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import colours from '../../constants/colours';
 import fonts from '../../constants/fonts';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { connect } from 'react-redux';
@@ -49,18 +50,18 @@ class PreferenceSelection extends React.Component {
         return { loading, updateUser, updateUserErr };
     }
 
-    componentDidUpdate(prevProps, prevState) {
-        const { updateUser, updateUserErr } = this.state;
+    // componentDidUpdate(prevProps, prevState) {
+    //     const { updateUser, updateUserErr } = this.state;
 
-        if (updateUser && updateUser !== prevState.updateUser) {
-            Alert.alert('Success', 'Your preference has been updated');
-            this.props.navigation.goBack();
-        } else if (updateUserErr && updateUserErr !== prevState.updateUserErr) {
-            Alert.alert('Error', updateUserErr);
-        }
-    }
+    //     // if (updateUser && updateUser !== prevState.updateUser) {
+    //     //     Alert.alert('Success', 'Your preference has been updated');
+    //     //     this.props.navigation.goBack();
+    //     // } else if (updateUserErr && updateUserErr !== prevState.updateUserErr) {
+    //     //     Alert.alert('Error', updateUserErr);
+    //     // }
+    // }
 
-    handleContinue = () => {
+    handleContinue = async () => {
         const { selectedOption } = this.state;
         const { userObj } = this.props.userReducer;
 
@@ -73,6 +74,14 @@ class PreferenceSelection extends React.Component {
         console.log('Selected preference:', selectedOption);
         console.log('Current user:', userObj.userName, userObj.email);
         console.log('========================');
+
+        // Save preference to AsyncStorage (local storage)
+        try {
+            await AsyncStorage.setItem('userPreference', selectedOption);
+            console.log('✓ Preference saved to local storage:', selectedOption);
+        } catch (error) {
+            console.log('✗ Error saving preference to local storage:', error);
+        }
 
         // Update user with the new preference
         this.props.updateUser(userObj.userName, userObj.email, userObj.profimageurl, selectedOption);

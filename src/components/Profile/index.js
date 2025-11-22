@@ -51,6 +51,7 @@ class ProfileComponent extends React.Component {
       logoutErr: null,
       deleteAcc: null,
       deleteErr: null,
+      localPreference: null,
     };
     this.txtName = null;
     this.txtEmail = null;
@@ -58,10 +59,19 @@ class ProfileComponent extends React.Component {
 
   componentDidMount() {
     BackHandler.addEventListener('hardwareBackPress', this.handleBackButton);
+    this.loadLocalPreference();
   }
 
-  handleBackButton = () => {
-    return true;
+  loadLocalPreference = async () => {
+    try {
+      const savedPreference = await AsyncStorage.getItem('userPreference');
+      if (savedPreference) {
+        this.setState({ localPreference: savedPreference });
+        console.log('Loaded preference from local storage:', savedPreference);
+      }
+    } catch (error) {
+      console.log('Error loading preference from local storage:', error);
+    }
   };
 
   static getDerivedStateFromProps(nextProps, prevState) {
@@ -76,6 +86,7 @@ class ProfileComponent extends React.Component {
       logoutErr,
       deleteAcc,
       deleteErr,
+      userObj,
     } = prevState;
     if (userReducer.loading != loading) {
       loading = userReducer.loading;
@@ -104,6 +115,10 @@ class ProfileComponent extends React.Component {
     if (userReducer.deleteErr != deleteErr) {
       deleteErr = userReducer.deleteErr;
     }
+    // Check if userObj preference has changed
+    if (userReducer.userObj?.preference !== userObj?.preference) {
+      userObj = userReducer.userObj;
+    }
     return {
       loading,
       updateUser,
@@ -114,6 +129,7 @@ class ProfileComponent extends React.Component {
       logoutErr,
       deleteAcc,
       deleteErr,
+      userObj,
     };
   }
 
@@ -127,7 +143,18 @@ class ProfileComponent extends React.Component {
       logoutErr,
       deleteAcc,
       deleteErr,
+      userObj,
     } = this.state;
+
+    // Check if preference was updated
+    if (userObj?.preference && userObj?.preference !== prevState.userObj?.preference) {
+      this.props.navigation.navigate('TitleDesc', {
+        title: 'Changes Saved',
+        desc: 'Your preference has been updated successfully',
+      });
+      return;
+    }
+
     if (updateUser != prevState.updateUser) {
       this.props.navigation.navigate('TitleDesc', {
         title: 'Changes Saved',
@@ -317,8 +344,9 @@ class ProfileComponent extends React.Component {
     );
   }
   renderPreference() {
-    const { userObj } = this.state;
-    const preference = userObj?.preference || 'Not set'; // Get preference from userObj, default to 'Not set'
+    const { userObj, localPreference } = this.state;
+    // Use preference from userObj, fall back to local storage, default to 'Not set'
+    const preference = userObj?.preference || localPreference || 'Not set';
 
     return (
       <View>
