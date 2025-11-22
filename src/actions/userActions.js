@@ -284,7 +284,7 @@ export const resetPw = (email) => {
   };
 };
 
-export const updateUser = (name, email, profimageurl) => {
+export const updateUser = (name, email, profimageurl, preference) => {
   return async (dispatch) => {
     dispatch({ type: UPDATE_USER });
     let baseUrl = await AsyncStorage.getItem('baseUrl');
@@ -299,7 +299,18 @@ export const updateUser = (name, email, profimageurl) => {
     if (profimageurl) {
       reqBody.profimageurl = profimageurl;
     }
+    if (preference) {
+      reqBody.preference = preference;
+    }
     let req = JSON.stringify(reqBody);
+
+    // Log preference update request
+    console.log('=== UPDATE USER PREFERENCE ===');
+    console.log('Endpoint:', url);
+    console.log('Request Body:', req);
+    console.log('Preference:', preference);
+    console.log('==============================');
+
     try {
       const response = await fetch(url, {
         method: 'POST',
@@ -308,6 +319,7 @@ export const updateUser = (name, email, profimageurl) => {
       });
       let aResponse = await response.json();
       if (response.status === 200) {
+        console.log('✓ Preference updated successfully');
         dispatch({
           type: UPDATE_USER_SUCCESS,
           payload: aResponse.response,
@@ -319,12 +331,14 @@ export const updateUser = (name, email, profimageurl) => {
         });
         invalidSession();
       } else {
+        console.log('✗ Preference update failed');
         dispatch({
           type: UPDATE_USER_FAIL,
           payload: aResponse.message,
         });
       }
     } catch (error) {
+      console.log('✗ Preference update error:', error);
       dispatch({
         type: UPDATE_USER_FAIL,
         payload: error,

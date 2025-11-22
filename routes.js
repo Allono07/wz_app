@@ -18,6 +18,7 @@ import ResetOnWay from './src/containers/AuthFlow/Login/resetOnWay';
 
 //Profile
 import Profile from './src/containers/Profile';
+import PreferenceSelection from './src/containers/Profile/preferenceSelection';
 import TitleDesc from './src/containers/Profile/titleDesc';
 import UpdatePassword from './src/containers/Profile/updatePassword';
 import AboutScreen from './src/containers/Profile/about';
@@ -209,6 +210,11 @@ function AppNavigator() {
         name="Profile"
         options={{ headerShown: false, gestureEnabled: false }}
         component={Profile}
+      />
+      <Stack.Screen
+        name="PreferenceSelection"
+        options={{ headerShown: false }}
+        component={PreferenceSelection}
       />
       <Stack.Screen
         name="TitleDesc"
