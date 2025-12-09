@@ -51,7 +51,7 @@ class ProfileComponent extends React.Component {
       logoutErr: null,
       deleteAcc: null,
       deleteErr: null,
-      localPreference: null,
+      localPreference: null
     };
     this.txtName = null;
     this.txtEmail = null;
@@ -143,7 +143,7 @@ class ProfileComponent extends React.Component {
       logoutErr,
       deleteAcc,
       deleteErr,
-      userObj,
+      userObj
     } = this.state;
 
     // Check if preference was updated

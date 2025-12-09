@@ -10,6 +10,7 @@ import colours from '../../constants/colours';
 import Icon from 'react-native-vector-icons/FontAwesome';
 import Documentation from '../../containers/Documentation';
 import ProfileDummy from '../../containers/Profile/profileDummy';
+import Friends from '../../containers/Friends';
 import { connect } from 'react-redux';
 
 const Tabs = AnimatedTabBarNavigator();
@@ -19,7 +20,7 @@ class HomeTabComponent extends React.Component {
     super(props);
   }
 
-  componentDidMount() {}
+  componentDidMount() { }
 
   renderImg(focused, img) {
     return (
@@ -84,9 +85,24 @@ class HomeTabComponent extends React.Component {
           }}
         />
         <Tabs.Screen
+          name="F"
+          component={Friends}
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <View style={style.iconView(focused)}>
+                <Icon
+                  name={'users'}
+                  size={20}
+                  color={focused ? colours.tabTeal : colours.white}
+                />
+              </View>
+            ),
+          }}
+        />
+        <Tabs.Screen
           name="P"
           component={ProfileDummy}
-          onPress={() => {}}
+          onPress={() => { }}
           options={{
             tabBarIcon: ({ focused }) => this.renderUserImg(focused),
           }}
